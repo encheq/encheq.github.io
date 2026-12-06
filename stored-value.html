@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<h1>Stored value</h1>
+<p>
+  Maintaining a stored value system &mdash; typically with a company or organisation acting as the
+  trusted party who will ultimately deliver the value &mdash; is a case of maintaining obligations
+  between that trusted party and the end user. A Waterstones gift card is an obligation from Waterstones
+  to the cardholder, redeemable against books. A bus company selling tickets in advance is an obligation
+  from the bus company to the traveller, redeemable as journeys. In both cases the underlying mechanism
+  is the same: a trusted party owes the user something, and that something can be spent down over time
+  or transferred to someone else.
+</p>
+<p>
+  For a travel card, when the user travels, a transaction is created to reduce the number of journeys or days remaining on the original obligation.
+</p>
+<p>
+  Each stored value platform connects to encheq through a
+  <a href="encheq-servers.html#integrations">server-side integration</a> that understands obligations in the
+  standard encheq format, rather than through custom code in the wallet. That lets the wallet hold gift cards,
+  travel cards and loyalty schemes from many different providers without maintaining a slightly different
+  integration for each one.
+</p>
+<p>
+  encheq is a way of standardising these stored value systems. Because the obligation format, signing and
+  verification are shared, the barrier to entry is lower when an organisation wants to create a stored
+  value offering: it no longer has to design and build a bespoke system from scratch.
+</p>
+<p>
+  A significant difference between typical existing stored value solutions and encheq is that encheq allows customers
+  to transfer their stored value to other customers, if the issuing organisation allows it. A family member
+  might buy &pound;100 of stored value credit and then distribute it among other family members themselves
+  using encheq.
+</p>
+<p>
+  The organisation confirms these redistributions and updates its records. That happens either in advance,
+  if the transaction makes its way to the organisation for processing, or when the recipient tries to redeem
+  the credit, perhaps months later. At either point the organisation can see that there is a valid chain of
+  signed transactions that results in the value being passed to the other family member.
+</p>
+
+<h2 id="programmable-currency">Programmable currency</h2>
+<p>
+  Cryptocurrencies such as Ethereum often talk about smart contracts as a way of programming behaviour into
+  a currency. encheq leaves any such behaviour to the issuer of the stored value. The issuer decides which
+  transactions it will sign and approve, and so decides what the stored value can be used for.
+</p>
+<p>
+  An issuer may choose to make its stored value transferable to other users, or may insist that users spend
+  it directly with relevant shops. Stored value that represents charitable donations might only be
+  transferable to one of a selection of listed charities. A supermarket that gives a reward to be spent on fresh fruit this week
+  will only allow it to be redeemed against the selected items.
+</p>
+<p>
+  This flexible style of programming avoids building too much into the data model, relying instead on the
+  organisations to control what can be done with their stored value. encheq will still model some common
+  restrictions. For example, if stored value cannot be transferred to another user, that is recorded, so the
+  wallet doesn't let a user make a transfer that the issuing organisation would ultimately reject.
+</p>

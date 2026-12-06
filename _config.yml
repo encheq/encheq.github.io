@@ -1,0 +1,17 @@
+title: encheq
+description: encheq
+url: "https://encheq.com"
+
+markdown: kramdown
+theme: null
+
+exclude:
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - .bundle
+  - preview.sh
+  - README.md
+  - .gitignore
+  - bin
+

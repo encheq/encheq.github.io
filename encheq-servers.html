@@ -1,0 +1,209 @@
+---
+layout: default
+---
+<h1>encheq servers</h1>
+<p>
+  Alongside fully offline and peer-to-peer use of the encheq wallet, there will eventually be some
+  optional server-side infrastructure that makes finding contacts, receiving notifications and connecting to banks easier.
+  Deliberately, this is built out after the totally offline and peer-to-peer parts of the wallet, so that
+  offline, private payments are never dependent on any of it existing.
+</p>
+
+<h2 id="directory-server">Directory server</h2>
+<p>
+  A directory server provides contact discovery. A user registers their mobile phone number or email
+  address against a public key &mdash; either the public key for a specific wallet, or the identifier
+  for their overall <a href="#identities">identity</a>. Other users can then look up that public key using a phone number or email
+  address they already have for someone, without needing to exchange keys directly first.
+</p>
+
+<h2>Notification server</h2>
+<p>
+  A second server broadcasts details of obligations to users. It works by mapping a user's wallet public
+  key to a notification preference for that user &mdash; normally an in-app notification within the
+  encheq wallet itself.
+</p>
+
+<div class="p2p-diagram">
+  <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="p2p-title p2p-desc">
+    <title id="p2p-title">How two encheq wallets and encheq's optional services communicate</title>
+    <desc id="p2p-desc">
+      Two phones connect directly to each other using a QR code, Bluetooth or Wi-Fi Aware, with no
+      infrastructure required. They can optionally also reach an open-source discovery and relay
+      service to find contacts and distribute transactions; transactions are encrypted to the payee's
+      public key, so the service cannot read them, and it deletes them once everyone has been notified.
+      Users who want more privacy can instead connect contacts manually via QR codes, or run their own
+      open-source service for a private group.
+    </desc>
+
+    <defs>
+      <marker id="p2p-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0c447c"/>
+      </marker>
+      <marker id="p2p-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#6a4c93"/>
+      </marker>
+    </defs>
+
+    <text x="400" y="95" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#0c447c" text-anchor="middle">
+      Direct, peer-to-peer &mdash; no infrastructure needed
+    </text>
+
+    <!-- Direct link, phone to phone -->
+    <line x1="170" y1="140" x2="630" y2="140" stroke="#0c447c" stroke-width="2.5"
+          marker-start="url(#p2p-arrow-blue)" marker-end="url(#p2p-arrow-blue)"/>
+
+    <!-- Optional links down to the discovery & relay service -->
+    <line x1="105" y1="240" x2="345" y2="300" stroke="#6a4c93" stroke-width="2" stroke-dasharray="6 5"
+          marker-start="url(#p2p-arrow-purple)" marker-end="url(#p2p-arrow-purple)"/>
+    <line x1="695" y1="240" x2="430" y2="300" stroke="#6a4c93" stroke-width="2" stroke-dasharray="6 5"
+          marker-start="url(#p2p-arrow-purple)" marker-end="url(#p2p-arrow-purple)"/>
+    <text x="400" y="272" font-family="Arial, sans-serif" font-size="10.5" font-style="italic" fill="#6a4c93" text-anchor="middle">
+      optional &mdash; for discovery &amp; routing
+    </text>
+
+    <!-- Phone A -->
+    <g>
+      <rect x="40" y="40" width="130" height="200" rx="20" fill="#f1efe8" stroke="#d9d7cd" stroke-width="1.5"/>
+      <rect x="52" y="54" width="106" height="172" rx="12" fill="#ffffff"/>
+      <foreignObject x="79" y="100" width="52" height="52">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+          <i class="ti ti-wallet" style="font-size:40px;color:#0c447c;"></i>
+        </div>
+      </foreignObject>
+    </g>
+    <text x="105" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#2c2c2a" text-anchor="middle">Phone A</text>
+    <text x="105" y="278" font-family="Arial, sans-serif" font-size="11" fill="#5f5e5a" text-anchor="middle">encheq wallet</text>
+
+    <!-- Phone B -->
+    <g>
+      <rect x="630" y="40" width="130" height="200" rx="20" fill="#f1efe8" stroke="#d9d7cd" stroke-width="1.5"/>
+      <rect x="642" y="54" width="106" height="172" rx="12" fill="#ffffff"/>
+      <foreignObject x="669" y="100" width="52" height="52">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+          <i class="ti ti-wallet" style="font-size:40px;color:#0c447c;"></i>
+        </div>
+      </foreignObject>
+    </g>
+    <text x="695" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#2c2c2a" text-anchor="middle">Phone B</text>
+    <text x="695" y="278" font-family="Arial, sans-serif" font-size="11" fill="#5f5e5a" text-anchor="middle">encheq wallet</text>
+
+    <!-- QR code -->
+    <rect x="300" y="110" width="60" height="60" rx="10" fill="#ffffff" stroke="#d9d7cd" stroke-width="1.5"/>
+    <foreignObject x="308" y="118" width="44" height="44">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <i class="ti ti-qrcode" style="font-size:32px;color:#3b6d11;"></i>
+      </div>
+    </foreignObject>
+    <text x="330" y="188" font-family="Arial, sans-serif" font-size="10.5" fill="#5f5e5a" text-anchor="middle">QR code</text>
+
+    <!-- Bluetooth -->
+    <rect x="370" y="110" width="60" height="60" rx="10" fill="#ffffff" stroke="#d9d7cd" stroke-width="1.5"/>
+    <foreignObject x="378" y="118" width="44" height="44">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <i class="ti ti-bluetooth" style="font-size:32px;color:#185fa5;"></i>
+      </div>
+    </foreignObject>
+    <text x="400" y="188" font-family="Arial, sans-serif" font-size="10.5" fill="#5f5e5a" text-anchor="middle">Bluetooth</text>
+
+    <!-- Wi-Fi Aware -->
+    <rect x="440" y="110" width="60" height="60" rx="10" fill="#ffffff" stroke="#d9d7cd" stroke-width="1.5"/>
+    <foreignObject x="448" y="118" width="44" height="44">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <i class="ti ti-wifi" style="font-size:32px;color:#854f0b;"></i>
+      </div>
+    </foreignObject>
+    <text x="470" y="188" font-family="Arial, sans-serif" font-size="10.5" fill="#5f5e5a" text-anchor="middle">Wi-Fi Aware</text>
+
+    <!-- Discovery & relay service -->
+    <g>
+      <rect x="320" y="300" width="160" height="140" rx="12" fill="#0c2f52" stroke="#042c53" stroke-width="1.5"/>
+      <rect x="336" y="316" width="128" height="18" rx="3" fill="#123f6c"/>
+      <circle cx="446" cy="325" r="3.5" fill="#6fcf6f"/>
+      <rect x="336" y="342" width="128" height="18" rx="3" fill="#123f6c"/>
+      <circle cx="446" cy="351" r="3.5" fill="#f2c14e"/>
+      <rect x="336" y="368" width="128" height="18" rx="3" fill="#123f6c"/>
+      <circle cx="446" cy="377" r="3.5" fill="#6fcf6f"/>
+      <rect x="336" y="394" width="128" height="18" rx="3" fill="#123f6c"/>
+      <circle cx="446" cy="403" r="3.5" fill="#6fcf6f"/>
+    </g>
+    <circle cx="472" cy="306" r="18" fill="#eaf3de" stroke="#3b6d11" stroke-width="1.5"/>
+    <foreignObject x="456" y="290" width="32" height="32">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <i class="ti ti-lock" style="font-size:18px;color:#3b6d11;"></i>
+      </div>
+    </foreignObject>
+    <text x="400" y="480" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#2c2c2a" text-anchor="middle">Discovery &amp; relay service</text>
+    <text x="400" y="497" font-family="Arial, sans-serif" font-size="11" fill="#5f5e5a" text-anchor="middle">(open source)</text>
+
+    <!-- Side notes -->
+    <line x1="320" y1="400" x2="260" y2="380" stroke="#b4b2a9" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="40" y="330" width="220" height="130" rx="14" fill="#f1efe8" stroke="#d9d7cd" stroke-width="1.5"/>
+    <text x="150" y="368" font-family="Arial, sans-serif" font-size="12.5" fill="#2c2c2a" text-anchor="middle">Prefer no server</text>
+    <text x="150" y="386" font-family="Arial, sans-serif" font-size="12.5" fill="#2c2c2a" text-anchor="middle">at all? Connect</text>
+    <text x="150" y="404" font-family="Arial, sans-serif" font-size="12.5" fill="#2c2c2a" text-anchor="middle">contacts manually</text>
+    <text x="150" y="422" font-family="Arial, sans-serif" font-size="12.5" fill="#2c2c2a" text-anchor="middle">via QR codes.</text>
+
+    <line x1="480" y1="400" x2="540" y2="380" stroke="#b4b2a9" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="540" y="330" width="220" height="130" rx="14" fill="#f1efe8" stroke="#d9d7cd" stroke-width="1.5"/>
+    <text x="650" y="368" font-family="Arial, sans-serif" font-size="12.5" fill="#2c2c2a" text-anchor="middle">Want more privacy?</text>
+    <text x="650" y="386" font-family="Arial, sans-serif" font-size="12.5" fill="#2c2c2a" text-anchor="middle">Run your own</text>
+    <text x="650" y="404" font-family="Arial, sans-serif" font-size="12.5" fill="#2c2c2a" text-anchor="middle">open-source service</text>
+    <text x="650" y="422" font-family="Arial, sans-serif" font-size="12.5" fill="#2c2c2a" text-anchor="middle">for a private group.</text>
+  </svg>
+</div>
+
+<p>
+  For payee discovery and for distributing transactions to everyone who needs to see them, encheq will
+  also build some open-source services that users can connect to. Transactions are always encrypted
+  using the payee's public key, so these services never see the contents of a transaction &mdash; only
+  that something needs to be routed. encheq's own servers won't store transaction data for any longer
+  than it takes to notify everyone involved.
+</p>
+<p>
+  For users who don't want even encheq's own infrastructure to know who they're routing transactions to,
+  there will also be manual ways to set this up directly via QR codes, and users will be able to run
+  their own open-source services, connecting a private group of contacts to a service of their own
+  instead of encheq's.
+</p>
+<p>
+  Notifications that an obligation has been created can also be sent over normal messaging channels,
+  such as text message or email, as a small attached file. This way of notifying people will be built
+  out before any of <a href="encheq-servers.html">encheq's own server-side infrastructure</a>, so that
+  the initial focus stays on totally offline, private payments.
+</p>
+
+<h2 id="identities">Identities: linking multiple wallets</h2>
+<p>
+  Many people will have more than one hardware wallet &mdash; a phone, a tablet and a laptop, for example.
+  An identity links your wallets together, so that the same transactions and obligations can be seen from
+  any of them. Spending on your phone shows up on your laptop, and a payment sent to you can be picked up
+  on whichever device you have with you. Other people pay your identity, not a particular device, so they
+  don't need to know or care which one you're using.
+</p>
+<p>
+  Every wallet starts with its own identity when it is first set up. To add another wallet, you hold the
+  two devices together and scan a QR code from the new wallet with one you already have. From then on,
+  the new wallet is kept in sync with the others, including your past transactions. Each wallet still
+  signs its own transactions with its own hardware-protected key, so adding a device never lets anyone
+  else create payments in your name.
+</p>
+<p>
+  The encheq servers help keep your wallets in sync, but only ever handle encrypted data and only hold it
+  briefly. If you'd prefer not to use them, you can run your own private servers, or keep your wallets in
+  sync directly with each other, fully offline.
+</p>
+
+<h2 id="integrations">Integrations</h2>
+<p>
+  Integrations with banks and other stored value platforms will be available from the encheq wallet, but
+  the work is done by server-side integrations rather than by the wallet itself. Each integration
+  understands transactions and obligations in the standardised encheq format, and listens for the relevant
+  transactions sent to it by the standard encheq notification services. Once settlement has happened, it
+  issues a replacement obligation in the same format.
+</p>
+<p>
+  This allows the encheq wallet to hold a wide range of different obligations without getting bogged down
+  maintaining many slightly different integrations. The wallet only ever needs to speak encheq; each bank or
+  stored value platform is handled by its own integration.
+</p>

@@ -1,32 +1,385 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>encheq🪶</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<style>
-  html, body {
-    height: 100%;
-    margin: 0;
-    background: #ffffff;
+---
+layout: default
+extra_style: |
+  .cheque-with-list {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin: 24px 0;
   }
-  body {
+  .cheque-figure-small {
+    flex-shrink: 0;
+    width: 200px;
+  }
+  .cheque-figure-small svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .cheque-with-list ul {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+  .mockup-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    margin: 48px 0;
+  }
+  .mockup-section .phone {
+    flex-shrink: 0;
+  }
+  .mockup-section .mockup-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .bullet-icons {
+    display: inline-flex;
+    gap: 0.2em;
+    margin-right: 0.1em;
+    color: #0c447c;
+    vertical-align: -0.15em;
+  }
+  .bullet-icons svg,
+  .bullet-icons .ti {
+    width: 1.15em;
+    height: 1.15em;
+    font-size: 1.15em;
+    line-height: 1;
+  }
+  .phone-frame {
+    width: 416px;
+    border: 1px solid #d9d7cd;
+    border-radius: 36px;
+    padding: 14px;
+    background: #f1efe8;
+  }
+  .phone-screen {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .phone-screen-header {
+    padding: 16px 18px 8px;
+  }
+  .phone-screen-header .eyebrow {
+    font-size: 0.8rem;
+    color: #5f5e5a;
+    margin: 0 0 2px;
+  }
+  .phone-screen-header .title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .phone-items {
+    padding: 8px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .phone-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1.5px solid #b4b2a9;
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .phone-group-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #5f5e5a;
+    margin: 0 0 -2px 2px;
+  }
+  .phone-item {
+    background: #f1efe8;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .phone-item .icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
   }
-  img {
-    max-width: 80vw;
-    max-height: 60vh;
-    width: auto;
+  .phone-item .icon.accent { background: #e6f1fb; color: #185fa5; }
+  .phone-item .icon.success { background: #eaf3de; color: #3b6d11; }
+  .phone-item .icon.warning { background: #faeeda; color: #854f0b; }
+  .phone-item .icon.danger { background: #fcebeb; color: #a32d2d; }
+  .phone-item .icon.neutral { background: #e2e0d7; color: #5f5e5a; }
+  .phone-item .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .phone-item .item-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .phone-item .item-detail {
+    font-size: 0.75rem;
+    color: #5f5e5a;
+    margin: 2px 0 0;
+  }
+  .phone-item .item-value {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .phone-item .item-value.success { color: #3b6d11; }
+  .phone-item .item-value.danger { color: #a32d2d; }
+  .p2p-diagram {
+    margin: 32px 0;
+  }
+  .p2p-diagram svg {
+    width: 100%;
     height: auto;
+    display: block;
   }
-</style>
-</head>
-<body>
-  <img src="encheq_logo.svg" alt="Encheq logo">
-</body>
-</html>
+---
+<p>
+  encheq is a digital wallet that separates creating an obligation to pay from the process of settling the payment &mdash; in the same way that a paper cheque did.
+</p>
+<p>
+  Paper cheques are considered a relic from the past, although you might be surprised how often companies and government departments still use them.
+  They had some interesting features:
+</p>
+
+<div class="cheque-with-list">
+  <div class="cheque-figure-small">
+    <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cheque-title cheque-desc">
+      <title id="cheque-title">Paper cheque with cheque guarantee card</title>
+      <desc id="cheque-desc">A handwritten paper cheque for fifty pounds, with a cheque guarantee card overlapping its bottom right corner.</desc>
+
+      <rect x="10" y="10" width="480" height="230" rx="10" fill="#fdfcf8" stroke="#d9d7cd" stroke-width="1.5"/>
+
+      <text x="34" y="46" font-family="Georgia, serif" font-size="15" fill="#2c2c2a">First National Bank</text>
+      <text x="34" y="64" font-family="Georgia, serif" font-size="11" fill="#888780">12 High Street, London</text>
+
+      <text x="466" y="46" font-family="Georgia, serif" font-size="11" fill="#5f5e5a" text-anchor="end">Date</text>
+      <line x1="400" y1="52" x2="466" y2="52" stroke="#b4b2a9" stroke-width="1"/>
+      <text x="433" y="49" font-family="'Segoe Script', 'Bradley Hand', cursive" font-size="12" fill="#2c2c2a" text-anchor="middle">18 Sep 26</text>
+
+      <text x="34" y="100" font-family="Georgia, serif" font-size="12" fill="#5f5e5a">Pay</text>
+      <line x1="62" y1="103" x2="330" y2="103" stroke="#b4b2a9" stroke-width="1"/>
+      <text x="90" y="99" font-family="'Segoe Script', 'Bradley Hand', cursive" font-size="16" fill="#2c2c2a">Sam Carter</text>
+
+      <text x="336" y="100" font-family="Georgia, serif" font-size="12" fill="#5f5e5a">&pound;</text>
+      <rect x="352" y="80" width="114" height="26" rx="4" fill="none" stroke="#5f5e5a" stroke-width="1"/>
+      <text x="409" y="98" font-family="Georgia, serif" font-size="16" font-weight="600" fill="#2c2c2a" text-anchor="middle">50.00</text>
+
+      <text x="34" y="138" font-family="Georgia, serif" font-size="12" fill="#5f5e5a">Fifty pounds only</text>
+      <line x1="150" y1="141" x2="466" y2="141" stroke="#b4b2a9" stroke-width="1"/>
+
+      <text x="34" y="196" font-family="Georgia, serif" font-size="10" fill="#888780">00-12-34</text>
+      <text x="110" y="196" font-family="Georgia, serif" font-size="10" fill="#888780">10293847</text>
+
+      <text x="466" y="180" font-family="Georgia, serif" font-size="11" fill="#5f5e5a" text-anchor="end">Signed</text>
+      <line x1="380" y1="212" x2="466" y2="212" stroke="#b4b2a9" stroke-width="1"/>
+      <text x="423" y="208" font-family="'Segoe Script', 'Bradley Hand', cursive" font-size="16" fill="#2c2c2a" text-anchor="middle">J Boden</text>
+
+      <g transform="translate(300,150)">
+        <rect x="0" y="0" width="200" height="120" rx="12" fill="#0c447c"/>
+        <rect x="0" y="0" width="200" height="120" rx="12" fill="none" stroke="#042c53" stroke-width="1.5"/>
+        <rect x="16" y="18" width="34" height="24" rx="4" fill="#fac775"/>
+        <text x="16" y="62" font-family="Arial, sans-serif" font-size="10" fill="#e6f1fb" letter-spacing="1">CHEQUE GUARANTEE</text>
+        <text x="16" y="78" font-family="'Courier New', monospace" font-size="13" fill="#ffffff" letter-spacing="2">4512 8890 21</text>
+        <text x="16" y="102" font-family="Arial, sans-serif" font-size="9" fill="#b5d4f4">VALID TO 09/28</text>
+        <text x="184" y="102" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="end">up to &pound;50</text>
+      </g>
+    </svg>
+  </div>
+
+  <ul>
+    <li>
+      They could be written and handed over to someone without access to the Internet or any other infrastructure,
+      and without having to collect technical details about the payee; the payee's name would suffice.
+    </li>
+    <li>
+      A cheque guarantee card offered assurance to the recipient that small amounts would be honoured by the bank,
+      even if the cheque writer's account was overdrawn.
+    </li>
+    <li>
+      Signed cheques with a filled-in amount could be passed to a third party as if it was cash, as long as the third party
+      trusted that the cheque would ultimately be honoured. Banks didn't sanction this usage, but it happened in practice.
+    </li>
+  </ul>
+</div>
+
+<p>
+  What's the motivation for creating a digital wallet with these characteristics, when most needs are met by solutions
+  like faster-payments in the UK or debit cards, where money appears immediately settled from the customer's point of view?
+  Here are some useful applications for payments that settle later or remain unsettled:
+</p>
+
+<div class="mockup-section">
+  <div class="phone">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-screen-header">
+          <p class="eyebrow">encheq wallet</p>
+          <p class="title">Obligations</p>
+        </div>
+        <div class="phone-items">
+
+          <div class="phone-group">
+            <p class="phone-group-label">Offline vending</p>
+
+            <div class="phone-item">
+              <div class="icon accent"><i class="ti ti-charging-pile"></i></div>
+              <div class="item-body">
+                <p class="item-name">EV charging</p>
+                <p class="item-detail">Credit to use with EV charger</p>
+              </div>
+              <p class="item-value success">&pound;20</p>
+            </div>
+
+            <div class="phone-item">
+              <div class="icon accent"><i class="ti ti-shopping-cart"></i></div>
+              <div class="item-body">
+                <p class="item-name">Convenient snacks</p>
+                <p class="item-detail">Credit to spend at vending machine</p>
+              </div>
+              <p class="item-value success">&pound;10</p>
+            </div>
+          </div>
+
+          <div class="phone-group">
+            <p class="phone-group-label">Stored value</p>
+
+            <div class="phone-item">
+              <div class="icon warning"><i class="ti ti-book"></i></div>
+              <div class="item-body">
+                <p class="item-name">Bookshop</p>
+                <p class="item-detail">Book token &middot; redeemable only at the bookshop</p>
+              </div>
+              <p class="item-value success">&pound;25</p>
+            </div>
+
+            <div class="phone-item">
+              <div class="icon success"><i class="ti ti-bus"></i></div>
+              <div class="item-body">
+                <p class="item-name">City Buses</p>
+                <p class="item-detail">Travel ticket, owed to you</p>
+              </div>
+              <p class="item-value success">7 journeys</p>
+            </div>
+
+            <div class="phone-item">
+              <div class="icon success"><i class="ti ti-coffee"></i></div>
+              <div class="item-body">
+                <p class="item-name">Corner coffee shop</p>
+                <p class="item-detail">Loyalty stamps &middot; 9 for a free coffee</p>
+              </div>
+              <p class="item-value success">4 stamps</p>
+            </div>
+
+            <div class="phone-item">
+              <div class="icon accent"><i class="ti ti-music"></i></div>
+              <div class="item-body">
+                <p class="item-name">Music festival</p>
+                <p class="item-detail">Buy food and drinks</p>
+              </div>
+              <p class="item-value success">&pound;56.30</p>
+            </div>
+          </div>
+
+          <div class="phone-group">
+            <p class="phone-group-label">Bank accounts</p>
+
+            <div class="phone-item">
+              <div class="icon accent"><i class="ti ti-building-bank"></i></div>
+              <div class="item-body">
+                <p class="item-name">First National Bank</p>
+                <p class="item-detail">Owed to you, on demand</p>
+              </div>
+              <p class="item-value success">&pound;1,240</p>
+            </div>
+          </div>
+
+          <div class="phone-group">
+            <p class="phone-group-label">Unsettled payments</p>
+
+            <div class="phone-item">
+              <div class="icon neutral"><i class="ti ti-user"></i></div>
+              <div class="item-body">
+                <p class="item-name">Sam &mdash; dinner split</p>
+                <p class="item-detail">I bought Sam dinner. He'll buy me dinner next week.</p>
+              </div>
+              <p class="item-value success">&pound;18</p>
+            </div>
+
+            <div class="phone-item">
+              <div class="icon neutral"><i class="ti ti-tools-kitchen-2"></i></div>
+              <div class="item-body">
+                <p class="item-name">Taco hut</p>
+                <p class="item-detail">Bought food at a festival; not yet settled with the bank</p>
+              </div>
+              <p class="item-value danger">&minus;&pound;11</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-text">
+    <ul>
+      <li>
+        <span class="bullet-icons" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 6h5v8h-5z"/><path d="M16 7v1"/><path d="M16 10v1"/><path d="M8 18h8"/></svg><i class="ti ti-charging-pile"></i></span>
+        <strong><a href="offline-vending.html">Offline vending</a></strong> &mdash; negotiate credit with the vending company online with the user's mobile data connection, then spend it at the vending machine or EV charger, which doesn't need an Internet connection of its own.
+      </li>
+      <li>
+        <span class="bullet-icons" aria-hidden="true"><i class="ti ti-gift-card"></i></span>
+        <strong><a href="stored-value.html">Stored value</a></strong> &mdash; paid to a company or organisation in advance; spend the amount in store, or re-gift it to someone else. A travel card uses up one of its journeys each time you travel, and with loyalty stamps, collect enough and the coffee shop owes you a free coffee.
+      </li>
+      <li>
+        <span class="bullet-icons" aria-hidden="true"><i class="ti ti-building-bank"></i></span>
+        <strong><a href="bank-accounts.html">Bank accounts</a></strong> &mdash; an unsettled obligation for the bank to settle payments for you, or allow you to draw out cash, on demand.
+      </li>
+      <li>
+        <span class="bullet-icons" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
+        <strong><a href="unsettled-payments.html">Unsettled payments</a></strong> &mdash; obligations that remain open with a trusted party. Sam owes you &pound;18 for a split dinner where you paid the whole bill, and might settle by buying you dinner next week or via a bank transfer. You owe Taco hut &pound;11 for a festival taco, which hasn't yet been settled with the bank. A &pound;50 bank guarantee was assigned to the transaction and recognised by Taco hut, so they're confident they'll be able to claim the money from the bank.
+      </li>
+    </ul>
+  </div>
+</div>
+
+<h2>Security and privacy</h2>
+
+<p>
+  All encheq wallet implementations require hardware-supported cryptography, so that we can be certain a
+  wallet originated the obligations it claims to have created. With hardware security, the
+  private key never leaves the secure enclave of the device's cryptographic chip. These hardware security features are available on
+  any modern iPhone, Android, macOS device, and most PC devices.
+</p>
+
+<p>
+  Every wallet is linked to an <a href="encheq-servers.html#identities">identity</a>, and transactions are addressed
+  to that identity. If you have more than one device, your wallets can be linked into the same identity, so
+  that the same transactions and obligations show up on all of the wallets. Linking wallets only keeps them in sync:
+  every transaction and obligation is still originated and signed by an individual wallet, using the
+  hardware-level security of that device.
+</p>
+
+<p>
+  Much of encheq wallet's functionality works directly between devices, with no infrastructure
+  involved at all: scanning a QR code, connecting over Bluetooth, or using Wi-Fi Aware, a new standard
+  for local device discovery that works across both iPhone and Android. When <a href="encheq-servers.html">server infrastructure</a> is
+  used to distribute transactions to the relevant parties, it will be encrypted using the recipient's
+  public key. Encheq's infrastructure servers do not need to read details about the transaction and
+  won't retain any information about transactions once all relevant parties have been notified.
+</p>

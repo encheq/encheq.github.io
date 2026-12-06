@@ -1,0 +1,195 @@
+---
+layout: default
+extra_style: |
+  .bullet-icons {
+    display: inline-flex;
+    gap: 0.2em;
+    margin-right: 0.25em;
+    color: #0c447c;
+    vertical-align: -0.1em;
+  }
+  .bullet-icons svg,
+  .bullet-icons .ti {
+    width: 1em;
+    height: 1em;
+    font-size: 1em;
+    line-height: 1;
+  }
+  .vending-diagram {
+    margin: 32px 0;
+  }
+  .vending-diagram svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+---
+<h1><span class="bullet-icons" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 6h5v8h-5z"/><path d="M16 7v1"/><path d="M16 10v1"/><path d="M8 18h8"/></svg><i class="ti ti-charging-pile"></i></span>Offline vending</h1>
+<p>
+  Vending machines and electric vehicle chargers can accept payment without being connected to the
+  Internet. The machine only needs a local way to talk to the customer's phone, such as Bluetooth or
+  QR codes, and some cryptographic checks to verify proof of payment.
+</p>
+<p>The benefits to the owner of the vending machine or charger are:</p>
+<ul>
+  <li>
+    <strong>Lower-cost, more reliable hardware.</strong> Simple local-connectivity hardware costs less
+    than the hardware needed to hold a dependable connection to the Internet, and has less to go wrong.
+    Many Internet-connected vending machines compromise on hardware quality, and the result is a poor user
+    experience, with frequent disconnection problems.
+  </li>
+  <li>
+    <strong>No ongoing networking costs.</strong> There is no data connection to pay a monthly fee for, and no
+    network equipment to maintain.
+  </li>
+  <li>
+    <strong>Easier installation.</strong> A machine can be installed in isolation with only an
+    electrical connection.
+  </li>
+  <li>
+    <strong>Works where coverage is poor.</strong> The hardware can go in places with bad Wi-Fi or
+    cellular coverage, such as basement car parks for EV chargers, or vending machines in the core of
+    a building. The customer's phone only needs a connection while they obtain credit. Its radio
+    hardware is usually better than the hardware installed in a vending machine, and it isn't located in a
+    recessed corner, so it can often connect over available Wi-Fi or a mobile signal. In cirumstances where
+    the mobile connectivity is particularly bad,
+    the customer may be able to move a short distance from the machine to get connected, obtain the
+    credit, and return to make the purchase.
+  </li>
+</ul>
+<p>
+  The main advantages here are for the owner of the machine or charger. Most customers will find it
+  convenient to tap a debit card to buy a product or start a charge, and that will remain true. But
+  because offline machines are much cheaper to build and can be installed in a wider range of
+  locations, there may be more of them, so anyone with an encheq wallet can access more options. The per-transaction cost is also likely to be significantly lower than for credit and
+  debit card payments, because of the decentralised nature of encheq. Once a wallet holds a balance
+  with the vendor, each transaction involves only the vendor's server and the user's wallet. There is
+  no centralised infrastructure to pay for, unlike with card payments.
+  In the worst case, where a customer wants to pay for each purchase individually using Apple Pay or
+  Google Pay, the encheq part of the transaction makes up only a small part of the overall charge.
+</p>
+<p>
+  Requiring the customer to use an app also allows more flexible options for fast payment. For
+  example, the customer might just tap their phone against the machine's NFC reader to agree payment,
+  with defaults set up in the app so that they get their regular order. This is the same convenience
+  that a proprietary stored value card system can offer.
+</p>
+<p>
+  Offline postal lockers is another market category to explore. Most postal lockers in the UK have a touchscreen and an
+  Internet connection. A seurity webcam is a useful feature for postal lockers to have, but the connection to the Internet isn't
+  particularly necessary, and offline versions of these lockers could be low cost and more reliable.
+</p>
+
+<h2>How does it work?</h2>
+
+<p>
+  A transaction is negotiated between a user's mobile and an online server that represents
+  the interests of the offline vending machine or charger. This transaction can be
+  submitted to the offline machine as proof of payment.
+</p>
+
+<div class="vending-diagram">
+  <svg viewBox="0 160 780 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vending-title vending-desc">
+    <title id="vending-title">The encheq wallet, an EV charger and a server, working together offline</title>
+    <desc id="vending-desc">
+      A phone running the encheq wallet negotiates a transaction with a server while online, then
+      presents that transaction to an EV charging point as proof of payment. The charging point itself
+      has no network connection at all.
+    </desc>
+
+    <defs>
+      <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0c447c"/>
+      </marker>
+      <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#3b6d11"/>
+      </marker>
+    </defs>
+
+    <!-- Phone &lt;-&gt; Server: negotiate transaction, online -->
+    <line x1="185" y1="245" x2="600" y2="245" stroke="#0c447c" stroke-width="2.5"
+          marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+    <text x="392" y="213" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#0c447c" text-anchor="middle">
+      Wallet negotiates a transaction with the server
+    </text>
+    <text x="392" y="270" font-family="Arial, sans-serif" font-size="11" fill="#5f5e5a" text-anchor="middle">
+      (online)
+    </text>
+
+    <!-- Phone -&gt; Charger: proof of payment, offline -->
+    <line x1="185" y1="400" x2="380" y2="390" stroke="#3b6d11" stroke-width="2.5"
+          marker-end="url(#arrow-green)"/>
+    <text x="283" y="425" font-family="Arial, sans-serif" font-size="12.5" font-weight="600" fill="#3b6d11" text-anchor="middle">
+      Wallet presents the
+    </text>
+    <text x="283" y="440" font-family="Arial, sans-serif" font-size="12.5" font-weight="600" fill="#3b6d11" text-anchor="middle">
+      transaction as proof
+    </text>
+    <text x="283" y="455" font-family="Arial, sans-serif" font-size="12.5" font-weight="600" fill="#3b6d11" text-anchor="middle">
+      of payment
+    </text>
+    <text x="283" y="472" font-family="Arial, sans-serif" font-size="10.5" fill="#5f5e5a" text-anchor="middle">
+      (fully offline)
+    </text>
+
+    <!-- Phone -->
+    <g>
+      <rect x="45" y="190" width="140" height="230" rx="22" fill="#f1efe8" stroke="#d9d7cd" stroke-width="1.5"/>
+      <rect x="57" y="204" width="116" height="196" rx="14" fill="#ffffff"/>
+      <text x="115" y="228" font-family="Arial, sans-serif" font-size="9.5" fill="#5f5e5a" text-anchor="middle" letter-spacing="0.5">ENCHEQ WALLET</text>
+      <rect x="77" y="242" width="76" height="50" rx="8" fill="#0c447c"/>
+      <rect x="85" y="254" width="24" height="16" rx="3" fill="#fac775"/>
+      <text x="115" y="306" font-family="Arial, sans-serif" font-size="9" fill="#5f5e5a" text-anchor="middle">Transaction</text>
+      <rect x="77" y="316" width="76" height="18" rx="4" fill="none" stroke="#d9d7cd" stroke-width="1"/>
+      <text x="115" y="329" font-family="'Courier New', monospace" font-size="8" fill="#888780" text-anchor="middle">a1c9&hellip;4f02</text>
+    </g>
+    <text x="115" y="442" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#2c2c2a" text-anchor="middle">Phone</text>
+    <text x="115" y="459" font-family="Arial, sans-serif" font-size="11" fill="#5f5e5a" text-anchor="middle">encheq wallet</text>
+
+    <!-- Server -->
+    <g>
+      <rect x="600" y="170" width="140" height="150" rx="12" fill="#0c2f52" stroke="#042c53" stroke-width="1.5"/>
+      <rect x="616" y="186" width="108" height="18" rx="3" fill="#123f6c"/>
+      <circle cx="706" cy="195" r="3.5" fill="#6fcf6f"/>
+      <rect x="616" y="212" width="108" height="18" rx="3" fill="#123f6c"/>
+      <circle cx="706" cy="221" r="3.5" fill="#6fcf6f"/>
+      <rect x="616" y="238" width="108" height="18" rx="3" fill="#123f6c"/>
+      <circle cx="706" cy="247" r="3.5" fill="#f2c14e"/>
+      <rect x="616" y="264" width="108" height="18" rx="3" fill="#123f6c"/>
+      <circle cx="706" cy="273" r="3.5" fill="#6fcf6f"/>
+    </g>
+    <text x="670" y="342" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#2c2c2a" text-anchor="middle">Server</text>
+    <text x="670" y="359" font-family="Arial, sans-serif" font-size="11" fill="#5f5e5a" text-anchor="middle">represents the charger</text>
+
+    <!-- EV charger -->
+    <g>
+      <rect x="380" y="370" width="66" height="150" rx="10" fill="#3a3a38"/>
+      <rect x="391" y="385" width="44" height="28" rx="4" fill="#dfe7ee"/>
+      <text x="413" y="406" font-family="Arial, sans-serif" font-size="15" fill="#0c447c" text-anchor="middle">&#9889;</text>
+      <path d="M446,440 C 480,440 480,478 455,484" fill="none" stroke="#3a3a38" stroke-width="6" stroke-linecap="round"/>
+      <rect x="442" y="478" width="28" height="20" rx="5" fill="#2c2c2a"/>
+    </g>
+    <text x="413" y="537" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#2c2c2a" text-anchor="middle">EV charger</text>
+
+    <!-- Offline badge on the charger -->
+    <g>
+      <rect x="465" y="372" width="86" height="26" rx="13" fill="#fcebeb" stroke="#a32d2d" stroke-width="1"/>
+      <path d="M474,382 a10,10 0 0 1 14,0 M477,386 a6,6 0 0 1 8,0" fill="none" stroke="#a32d2d" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="470" y1="380" x2="487" y2="392" stroke="#a32d2d" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="515" y="390" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#a32d2d" text-anchor="middle" letter-spacing="0.5">OFFLINE</text>
+    </g>
+  </svg>
+</div>
+
+<p>
+  The wallet and the server are online. The wallet negotiates the transaction with
+  the server ahead of time, then hands it to the charger as self-contained proof of payment that the
+  charger can verify entirely on its own, without ever talking to the server itself.
+</p>
+<p>
+  Because every transaction passes through the wallet on its way to the charger, transactions also act
+  as a back-channel between the charger and the server &mdash; even though the two never connect directly.
+  The server can attach metadata to a transaction that tells the charger to expire older transactions it
+  has already accounted for, so the charger only needs to remember a small, current set of transaction states rather
+  than its entire transaction history.
+</p>

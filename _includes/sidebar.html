@@ -1,0 +1,20 @@
+<aside class="sidebar">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+  <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></label>
+  <a href="index.html" class="home-btn" aria-label="encheq home"><i class="ti ti-home"></i></a>
+  <a href="index.html" class="logo-link">
+    <img src="encheq_logo.svg" alt="Encheq logo">
+  </a>
+  <nav>
+    <ul>
+      <li{% if page.url == '/index.html' or page.url == '/' %} class="current"{% endif %}><a href="index.html">encheq home</a></li>
+      <li{% if page.url == '/offline-vending.html' %} class="current"{% endif %}><a href="offline-vending.html">offline vending</a></li>
+      <li{% if page.url == '/stored-value.html' %} class="current"{% endif %}><a href="stored-value.html">stored value</a></li>
+      <li{% if page.url == '/bank-accounts.html' %} class="current"{% endif %}><a href="bank-accounts.html">bank accounts</a></li>
+      <li{% if page.url == '/unsettled-payments.html' %} class="current"{% endif %}><a href="unsettled-payments.html">unsettled payments</a></li>
+      <li{% if page.url == '/encheq-servers.html' %} class="current"{% endif %}><a href="encheq-servers.html">encheq servers</a></li>
+      <li{% if page.url == '/secondary-features.html' %} class="current"{% endif %}><a href="secondary-features.html">secondary features</a></li>
+      <li{% if page.url == '/crypto-wallet.html' %} class="current"{% endif %}><a href="crypto-wallet.html">another crypto wallet?</a></li>
+    </ul>
+  </nav>
+</aside>

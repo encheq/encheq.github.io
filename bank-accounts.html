@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<h1>Bank accounts</h1>
+<p>
+  A bank balance is an obligation for the bank to pay you
+  the balance on demand &mdash; a bank account is really an IOU
+  from the bank that changes, but remains unsettled for as long
+  as you keep the account open. You trust the bank to settle whenever
+  you ask, either by transferring money to other accounts or by allowing
+  you to withdraw cash.
+</p>
+<p>
+  Although we tend to think of a bank as somewhere that stores our money, the bank itself thinks of a
+  current account as a record that the bank owes an individual money. Every time we spend money from the account, the
+  bank settles an amount on our behalf, and afterwards owes us a little less than it did before. Every
+  time we deposit money into the account, the bank accepts payment by settling it in some way &mdash;
+  occasionally that might be depositing cash at a physical branch, but more often it's accepting a
+  transfer through an online payment system &mdash; and once that settlement has happened, the bank
+  registers that it owes us more money than it did before.
+</p>
+<p>
+  So we can think of a bank account as performing a sequence of transactions, each of which changes
+  the obligation the bank has to eventually settle money with us. Every time a transaction happens,
+  we're left with a different obligation from the bank. This can be displayed in the encheq wallet
+  both as the changing obligation itself and as the individual transactions that produced it, which
+  can be categorised and analysed individually. The change to the obligation matches up one-for-one
+  with each transaction.
+</p>
+<p>
+  The wallet doesn't talk to each bank directly. A
+  <a href="encheq-servers.html#integrations">server-side integration</a> for the bank listens for
+  transactions in the standard encheq format, sent by the encheq notification services, and settles them
+  with the bank. The wallet only needs to understand encheq obligations, however many banks you use.
+</p>
+
+<p>
+  Because obligations are created in the wallet, some features we'd normally expect a bank to offer can live in
+  encheq instead. Payroll can be bulk-created as a batch of obligations, reviewed and adjusted locally, and only
+  then sent to the bank, which just needs to settle each signed obligation one by one. Spending categories work
+  the same way: encheq can optionally keep track of bank transactions alongside the overall obligations and
+  categorise them locally, applying the same categories across all of your bank accounts. The bank can
+  concentrate on making the payments work. See <a href="secondary-features.html">secondary features</a> for more.
+</p>
